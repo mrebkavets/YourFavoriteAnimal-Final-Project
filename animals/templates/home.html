@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-3">Which animal wins?</h1>
+  <p class="lead">Pick your favorite, then see how popular (or niche) it is.</p>
+  <a class="btn btn-vote btn-lg" href="{% url 'vote' %}">Vote now</a>
+</div>
+<div class="row-of-animals">
+  <img src="/media/animals/dog.jpg" alt="">
+  <img src="/media/animals/cat.jpg" alt="">
+  <img src="/media/animals/panda.jpg" alt="">
+  <img src="/media/animals/lion.jpg" alt="">
+  <img src="/media/animals/penguin.jpg" alt="">
+  <img src="/media/animals/otter.jpg" alt="">
+</div>
+{% endblock %}

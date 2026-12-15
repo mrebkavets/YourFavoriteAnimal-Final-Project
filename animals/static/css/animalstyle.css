@@ -1,0 +1,18 @@
+body { background: #eef6f1; color: #17352b; }
+a, .btn-link { color: #17664a; }
+h1 { font-weight: 800; }
+.brand { font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+.btn-vote, .btn-vote:hover { background: #ffc83d; color: #17352b; font-weight: 700; }
+.btn-vote:hover { background: #f0b620; }
+.animal { width: 100%; padding: 0 0 .6rem; border: 4px solid transparent; border-radius: 18px; background: #fff; overflow: hidden; }
+.animal:hover, .animal:focus-visible, .animal.picked { border-color: #e59f00; }
+.animal img, .no-image { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: .5rem; }
+.no-image { background: #cfe5d8; }
+.result { padding: .5rem .75rem; border-radius: 10px; }
+.result.picked { background: #fff0c2; }
+.bar { height: 10px; background: #d5e8dd; border-radius: 5px; }
+.bar span { display: block; height: 100%; background: #17664a; border-radius: 5px; }
+.narrow { max-width: 28rem; margin: auto; }
+.narrow input:not([type=hidden]) { display: block; width: 100%; padding: .4rem; }
+.row-of-animals { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
+.row-of-animals img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 4px solid #fff; }

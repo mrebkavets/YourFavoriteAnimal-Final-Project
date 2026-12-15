@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+{% if mine %}
+  <h1>{{ mine.name }} is ranked #{{ mine.rank }}</h1>
+  <p class="lead">{{ mine.total }} of {{ all_votes }} vote{{ all_votes|pluralize }} ({{ mine.percent }}%). <a href="{% url 'vote' %}">Change my vote</a></p>
+{% else %}
+  <h1>Results</h1>
+  <p>You haven’t voted yet. <a href="{% url 'vote' %}">Vote now</a></p>
+{% endif %}
+<ol class="list-unstyled mt-4">
+  {% for animal in animals %}
+  <li class="result {% if animal.pk == mine.pk %}picked{% endif %}">
+    <div class="d-flex justify-content-between">
+      <strong>#{{ animal.rank }} {{ animal.name }}</strong>
+      <span>{{ animal.total }} vote{{ animal.total|pluralize }}, {{ animal.percent }}%</span>
+    </div>
+    <div class="bar"><span style="width: {{ animal.percent|stringformat:'s' }}%"></span></div>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

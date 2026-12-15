@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Which of these is your favorite?</h1>
+{% if my_vote %}<p>You picked {{ my_vote.animal }}. Choose another to change your vote.</p>{% endif %}
+<div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+  {% for animal in animals %}
+  <div class="col">
+    <form method="post" action="{% url 'cast_vote' animal.pk %}">{% csrf_token %}
+      <button class="animal {% if animal.pk == my_vote.animal_id %}picked{% endif %}">
+        {% if animal.image %}<img src="{{ animal.image.url }}" alt="">{% else %}<span class="no-image">No picture yet</span>{% endif %}
+        <strong>{{ animal.name }}</strong>
+      </button>
+    </form>
+  </div>
+  {% empty %}
+  <p>No animals yet. Run: python manage.py seed_animals</p>
+  {% endfor %}
+</div>
+{% endblock %}
